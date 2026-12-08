@@ -1,6 +1,6 @@
 # Beyond Sarcasm: Sarcastic Stance Detection from Speech (Arabic and English)
 
-**Try it:** https://cb37bbbe02b4094590.gradio.live
+**Try it:** https://cb37bbbe02b4094590.gradio.live · **Project page:** https://tilatapez.github.io/beyond-sarcasm/
 **Model card:** [MODEL_CARD.md](MODEL_CARD.md) · **Dataset card:** [DATASET_CARD.md](DATASET_CARD.md) · **Kaggle competition:** https://www.kaggle.com/competitions/beyond-sarcasm-ari510 (private, class only)
 
 This is my final project for ARI 510 (Machine Learning, UM-Flint, Fall 2026). I did the whole pipeline on my own: task definition, data collection, annotation, a Kaggle benchmark, and this app.
