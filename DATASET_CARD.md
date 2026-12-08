@@ -61,7 +61,7 @@ Split by **YouTube channel**: every channel (and so every speaker and video) is 
 | test | 57 | 24 | 21 | 11 | 1 | 29 / 28 |
 
 ## 7. Competition leaderboard
-The Kaggle competition, my baselines and the classmate runs are in the README's [Competition results](README.md#competition-results-step-0) table. Best result: Gemini Flash zero-shot 0.466 macro-F1 on the full test set; my WavLM + logistic regression baseline 0.348; top classmate (Adithi Sunke) 0.441 on Kaggle's private part.
+The Kaggle competition, my baselines and the classmate runs are in the README's [Competition results](README.md#competition-results-step-0) table. Full test set macro-F1: Gemini Flash zero-shot 0.466, my WavLM + logistic regression baseline 0.348, best classmate run (Adithi Sunke) 0.335, always Non-Sarcastic 0.148.
 
 ## 8. Known gaps
 - **Distancing is nearly empty** (7 clips), so models can't learn it well.

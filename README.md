@@ -86,34 +86,37 @@ audio file ──> load as 16 kHz mono, keep first 10 s ──> level the volume
 **Frameworks:** PyTorch and Hugging Face Transformers (WavLM), scikit-learn (head), librosa (audio loading), Gradio (interface and API).
 
 ### Competition results (Step 0)
-My Kaggle competition ran during Phase 2b. Two classmates entered. Scores are **macro-F1**, which counts every label the same, so the rare Distancing class matters as much as Non-Sarcastic.
+My Kaggle competition ran during Phase 2b. Two classmates entered with 5 runs. I scored every run on the **full test set** (57 clips; Kaggle's public and private parts together) with my `solution.csv`. Scores are **macro-F1**, which counts every label the same, so the rare Distancing class matters as much as Non-Sarcastic.
 
-| Participant | Run / approach | Macro-F1, Kaggle private part | Macro-F1, full test (57 clips) |
-|---|---|---|---|
-| Baseline (mine) | Gemini Flash zero-shot (LLM listens to the audio, given only the label definitions) | 0.569 | 0.466 |
-| Adithi Sunke | best of 3 runs | 0.441 | (see note) |
-| Baseline (mine) | Frozen WavLM + logistic regression (**this app**) | 0.352 | 0.348 |
-| Baseline (mine) | Random guess (mean of 100) | | 0.245 |
-| Elijah Zinsli | best of 2 runs | 0.236 | (see note) |
-| Baseline (mine) | Always "Non-Sarcastic" | 0.198 | 0.148 |
+| Participant | Run | Approach | Macro-F1 (full test) | Accuracy | Arabic / English macro-F1 |
+|---|---|---|---|---|---|
+| Baseline (mine) | Gemini zero-shot | Gemini Flash listens to the audio, given only the label definitions | **0.466** | 0.632 | 0.379 / 0.558 |
+| Baseline (mine) | WavLM + LR | Frozen WavLM layer 4 + logistic regression (**this app**) | 0.348 | 0.439 | 0.276 / 0.417 |
+| Adithi Sunke | 58800133 | approach from her Phase 2b form | 0.335 | 0.491 | 0.379 / 0.239 |
+| Adithi Sunke | 58798687, 58799024 | approach from her Phase 2b form (the two files are identical) | 0.306 | 0.456 | 0.322 / 0.257 |
+| Baseline (mine) | Random | Random guess (mean of 100 runs) | 0.245 | 0.325 | |
+| Elijah Zinsli | run2 | approach from his Phase 2b form | 0.212 | 0.316 | 0.176 / 0.230 |
+| Baseline (mine) | Majority | Always "Non-Sarcastic" | 0.148 | 0.421 | 0.138 / 0.159 |
+| Elijah Zinsli | run1 | approach from his Phase 2b form | 0.138 | 0.140 | 0.071 / 0.142 |
 
-Note: Kaggle's private part is about 46% of the test set. Full-test scores for each classmate run are being added from their submission files.
+On Kaggle's private part alone (about 46% of the test set), Adithi's best run scored 0.441, higher than my WavLM baseline (0.352). On the full test set it is slightly lower (0.335 vs 0.348). With only 57 test clips, a difference this small is within noise.
 
 ### Why I chose this model (Step 1)
 
 | Candidate | Macro-F1 (full test) | Time per prediction | Runs on a free CPU? | Cost | Privacy |
 |---|---|---|---|---|---|
-| Gemini Flash zero-shot | **0.466** | a network call to Google | No (needs a paid API key) | pay per call | the user's voice is sent to a third party |
-| Adithi Sunke (top classmate) | 0.441 (private part) | not measured | (depends on her model) | | |
+| Gemini Flash zero-shot | **0.466** | a network call to Google (not measured) | No (needs an API key) | pay per call | the user's voice is sent to a third party |
 | **WavLM + logistic regression** | 0.348 | **0.1 to 0.2 s** on a laptop CPU | **Yes** (380 MB model, under 1 GB RAM) | free | audio stays on the server |
+| Adithi Sunke, best run | 0.335 | not measured | | | |
 
-I chose **WavLM + logistic regression**. Gemini scores better, but for a public app it needs a paid API key, every prediction depends on Google's service, and it sends people's voices to a third party. It also uses the words, so it is partly a different task. The Gemini model name changed across my runs (3.5, 3.6 and 3.8 Flash), so its score is not even stable over time. My model is free, fast, runs on a CPU anywhere, and gives the same answer every time. It also clearly beats the dummy baselines (0.348 vs 0.148 and 0.245).
+I chose **WavLM + logistic regression**. Gemini scores best, but for a public app it needs a paid API key, every prediction depends on Google's service, and it sends people's voices to a third party. It also understands the words, so it is partly doing a different task than listening to tone. The Gemini model name even changed during my runs (3.5, 3.6 and 3.8 Flash), so its score is not stable over time. My model is free, fast, runs on a CPU anywhere, and gives the same answer every time. Among the trained models it has the best full-test macro-F1, and it clearly beats the dummy baselines (0.348 vs 0.148 and 0.245).
 
 ### Where the models fail
-I looked at the 13 test clips (out of 57) that **both** my WavLM model and Gemini got wrong:
-- **8 of the 13 are Arabic.** WavLM was pretrained on English speech, and Arabic macro-F1 is lower for both models (WavLM 0.28 vs 0.42 for English).
-- **The most common mistake is calling a clip "Affiliative"** (15 of the 26 wrong guesses from the two models). Overall, 20 of my model's 32 test mistakes are false "Affiliative" calls, mostly on clips with a lively, joking voice.
-- **Many of them had weak labels.** 4 of the 13 (31%) were 1-vs-1 ties between annotators that I broke by annotator confidence, compared with 16% of all test clips. Example: AR0233 got one Aggressive vote and one Affiliative vote, and both models said Affiliative.
+I counted, for each test clip, how many of the 7 runs (2 baselines of mine + 5 classmate runs) got it wrong. **19 of the 57 clips were missed by at least 6 of the 7 runs**, and 4 were missed by all 7 (AR0252, AR0255, EN0221, EN0224).
+- **12 of the 19 are Arabic** (Arabic is about half of the test set). WavLM was pretrained on English speech.
+- **8 of the 19 are Aggressive.** Overall, 20 of my model's 32 test mistakes are false "Affiliative" calls, mostly on clips with a lively, joking voice.
+- **The one Distancing test clip (EN0224) was missed by every run.**
+- **Annotator agreement:** 5 of the 19 hard clips were ties between annotators (26%, vs 21% of all test clips), and 12 of 19 had only 2 votes. So some of these "mistakes" are clips where people disagree too, but most hard clips had a clear majority. The bigger pattern is Arabic and Aggressive sarcasm.
 
 ## 4. Contributions
 
@@ -127,7 +130,7 @@ I worked alone on this project. I:
 
 **From others:**
 - Classmates and volunteers annotated the clips (thank you!): Chaima Zaghouani, Aymen Masmoudi, Belhassen Khefacha, Jerad Dunne, Mohammad Hassan, Hina Kramer, plus the ARI 510 students assigned to my task.
-- Adithi Sunke and Elijah Zinsli entered my competition.
+- Adithi Sunke and Elijah Zinsli entered my competition. I did not reuse their code; their runs are in the comparison above.
 - Existing tools: WavLM (Microsoft), Hugging Face Transformers, scikit-learn, Gradio, librosa, Demucs (music removal), yt-dlp (downloads), Kaggle (competition hosting).
 
 ## 5. Limitations
