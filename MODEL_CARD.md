@@ -2,7 +2,7 @@
 
 ## Model details
 - **What it does:** takes about 10 seconds of Arabic or English speech and predicts the speaker's stance: Non-Sarcastic, Affiliative Sarcasm, Aggressive Sarcasm or Distancing Sarcasm, with a probability for each.
-- **Architecture:** frozen [microsoft/wavlm-base-plus](https://huggingface.co/microsoft/wavlm-base-plus) encoder (95M parameters, not trained by me) → hidden layer 4, averaged over time (768 numbers) → StandardScaler → logistic regression (C = 0.01, balanced class weights, lbfgs, max_iter 5000, random_state 510).
+- **Architecture:** frozen [microsoft/wavlm-base-plus](https://huggingface.co/microsoft/wavlm-base-plus) encoder (95M parameters, pretrained by Microsoft and kept frozen; I only trained the small classifier on top) → hidden layer 4, averaged over time (768 numbers) → StandardScaler → logistic regression (C = 0.01, balanced class weights, lbfgs, max_iter 5000, random_state 510).
 - **Files:** `head.joblib` (the scaler + logistic regression, 32 KB). The encoder is downloaded from Hugging Face when the app starts.
 - **Author:** Aseel Salameh, ARI 510, UM-Flint, Fall 2026.
 - **License:** CC BY 4.0 for the head. WavLM keeps its own license.
