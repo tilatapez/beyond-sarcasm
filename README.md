@@ -1,6 +1,6 @@
 # Beyond Sarcasm: Sarcastic Stance Detection from Speech (Arabic and English)
 
-**Try it:** https://19e747325d7077ed52.gradio.live · **Project page:** https://tilatapez.github.io/beyond-sarcasm/
+**Try it:** https://bbbcb88afe879b960c.gradio.live · **Project page:** https://tilatapez.github.io/beyond-sarcasm/
 **Model card:** [MODEL_CARD.md](MODEL_CARD.md) · **Dataset card:** [DATASET_CARD.md](DATASET_CARD.md) · **Kaggle competition:** https://www.kaggle.com/competitions/beyond-sarcasm-ari510 (private, class only)
 
 This is my final project for ARI 510 (Machine Learning, UM-Flint, Fall 2026). I did the whole pipeline on my own: task definition, data collection, annotation, a Kaggle benchmark, and this app.
@@ -25,7 +25,7 @@ You give it about 10 seconds of one person speaking. It gives back each label wi
 ## 2. Usage
 
 ### Use it in your browser
-1. Open https://19e747325d7077ed52.gradio.live
+1. Open https://bbbcb88afe879b960c.gradio.live
 2. Upload an audio file (.wav, .mp3, .m4a) or record with your microphone. About 10 seconds, one speaker.
 3. Click **Predict stance**.
 
@@ -51,7 +51,7 @@ Gradio gives every app an API. The endpoint is `/predict`.
 ```python
 from gradio_client import Client, handle_file
 
-client = Client("https://19e747325d7077ed52.gradio.live")
+client = Client("https://bbbcb88afe879b960c.gradio.live")
 scores, note = client.predict(handle_file("examples/EN0130.wav"), api_name="/predict")
 print(scores["label"])   # top label, e.g. "Aggressive Sarcasm (mocking, hostile)"
 print(scores["confidences"])   # every label with its probability
