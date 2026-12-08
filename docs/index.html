@@ -1,0 +1,122 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Beyond Sarcasm</title>
+<style>
+:root{--bg:#fffaf5;--ink:#1c1917;--muted:#57534e;--acc:#ea580c;--card:#ffffff;--line:#fed7aa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,Helvetica,Arial,sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px}
+h1{font-size:46px;margin:0}
+.tag{font-size:20px;color:var(--muted);margin:8px 0 34px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.btn{display:flex;gap:14px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:16px;
+ padding:22px;font-size:22px;font-weight:700;color:var(--ink);text-decoration:none;cursor:pointer;text-align:left}
+.btn:hover{border-color:var(--acc);transform:translateY(-2px)}
+.n{background:var(--acc);color:#fff;border-radius:50%;width:40px;height:40px;flex:none;display:grid;place-items:center;font-size:20px}
+.btn small{display:block;font-size:15px;font-weight:400;color:var(--muted);margin-top:3px}
+.ext::after{content:"↗";margin-left:auto;color:var(--acc)}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:center;justify-content:center;padding:20px}
+.modal.on{display:flex}
+.box{background:var(--card);border-radius:20px;max-width:900px;width:100%;max-height:92vh;overflow:auto;padding:36px 40px;position:relative}
+.x{position:absolute;top:14px;right:18px;font-size:34px;border:0;background:none;cursor:pointer;color:var(--muted)}
+.box h2{font-size:34px;margin:0 0 18px}
+.box p,.box li{font-size:23px;line-height:1.45}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+.lab{border-radius:14px;padding:16px;font-size:21px}
+.lab b{display:block;font-size:24px}
+.big{font-size:64px;font-weight:800;color:var(--acc);margin:0}
+.stats{display:flex;gap:26px;flex-wrap:wrap;margin:10px 0 6px}
+.stats div{font-size:19px;color:var(--muted)}
+.flow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0}
+.step{background:#fff7ed;border:2px solid var(--line);border-radius:14px;padding:14px 16px;font-size:20px;text-align:center;min-width:150px}
+.step b{display:block;font-size:22px}
+.arrow{font-size:30px;color:var(--acc)}
+table{border-collapse:collapse;width:100%;font-size:21px;margin-top:8px}
+td,th{padding:10px 12px;border-bottom:1px solid #eee;text-align:left}
+tr.me{background:#fff7ed;font-weight:700}
+.bar{height:16px;background:var(--acc);border-radius:8px}
+.more{margin:26px 0 14px;background:none;border:2px dashed var(--line);border-radius:12px;padding:10px 18px;font-size:17px;color:var(--muted);cursor:pointer}
+.extra{display:none}.extra.on{display:grid}
+</style></head><body>
+<div class="wrap">
+<h1>Beyond Sarcasm</h1>
+<p class="tag">Hearing the <b>type</b> of sarcasm in Arabic and English speech · Aseel Salameh · ARI 510</p>
+<div class="grid">
+ <button class="btn" onclick="op('m1')"><span class="n">1</span><span>What it is<small>4 kinds of stance</small></span></button>
+ <button class="btn" onclick="op('m2')"><span class="n">2</span><span>The data<small>223 clips, 2 languages</small></span></button>
+ <button class="btn" onclick="op('m3')"><span class="n">3</span><span>How it works<small>voice → numbers → label</small></span></button>
+ <button class="btn" onclick="op('m4')"><span class="n">4</span><span>Results<small>competition + my choice</small></span></button>
+ <a class="btn ext" href="https://cb37bbbe02b4094590.gradio.live" target="_blank"><span class="n">5</span><span>Live demo<small>try the app</small></span></a>
+ <button class="btn" onclick="op('m6')"><span class="n">6</span><span>Limits<small>what it can't do well</small></span></button>
+</div>
+<button class="more" onclick="document.getElementById('extra').classList.toggle('on')">＋ More</button>
+<div class="grid extra" id="extra">
+ <button class="btn" onclick="op('faq')"><span class="n">?</span><span>FAQ<small>common questions</small></span></button>
+ <a class="btn ext" href="https://github.com/tilatapez/beyond-sarcasm/blob/main/app.py" target="_blank"><span class="n">⌨</span><span>The code<small>app.py on GitHub</small></span></a>
+ <a class="btn ext" href="https://github.com/tilatapez/beyond-sarcasm" target="_blank"><span class="n">📄</span><span>GitHub<small>user guide, model + dataset cards</small></span></a>
+</div>
+</div>
+
+<div class="modal" id="m1" onclick="cl(event)"><div class="box"><button class="x" onclick="hide()">×</button>
+<h2>Sarcasm is not one thing</h2>
+<p>Same words, different <b>tone of voice</b>. My app listens to a short clip and guesses which kind:</p>
+<div class="labels">
+ <div class="lab" style="background:#f5f5f4"><b>Non-Sarcastic</b>no sarcasm</div>
+ <div class="lab" style="background:#dcfce7"><b>Affiliative</b>playful teasing, bonding</div>
+ <div class="lab" style="background:#fee2e2"><b>Aggressive</b>mocking, mean</div>
+ <div class="lab" style="background:#e0e7ff"><b>Distancing</b>dismissive, tired, "whatever"</div>
+</div></div></div>
+
+<div class="modal" id="m2" onclick="cl(event)"><div class="box"><button class="x" onclick="hide()">×</button>
+<h2>The data</h2>
+<div class="stats"><div><p class="big">223</p>clips, about 10 s each</div><div><p class="big">2</p>languages: Arabic + English</div><div><p class="big">34</p>YouTube channels</div></div>
+<ul><li>Sarcastic and calm clips from the <b>same speakers</b>, so the model can't just learn a voice</li>
+<li>Background music removed, clips with audience laughter dropped</li>
+<li>Labeled by classmates and volunteers. People <b>did not agree much</b> (agreement about 0.10). Even humans find this hard.</li></ul></div></div>
+
+<div class="modal" id="m3" onclick="cl(event)"><div class="box"><button class="x" onclick="hide()">×</button>
+<h2>How it works</h2>
+<div class="flow">
+ <div class="step"><b>🎤 Clip</b>Arabic or English, 10 s</div><span class="arrow">→</span>
+ <div class="step"><b>WavLM</b>Microsoft speech model<br>(frozen, I just use it)</div><span class="arrow">→</span>
+ <div class="step"><b>768 numbers</b>describe the voice</div><span class="arrow">→</span>
+ <div class="step"><b>My model</b>small classifier<br>I trained</div><span class="arrow">→</span>
+ <div class="step"><b>Label</b>+ how sure</div>
+</div>
+<p>Free, private, and under 1 second per clip on a normal laptop.</p></div></div>
+
+<div class="modal" id="m4" onclick="cl(event)"><div class="box"><button class="x" onclick="hide()">×</button>
+<h2>Results (test set, macro-F1)</h2>
+<table>
+ <tr><td>Gemini (Google AI, listens to audio)</td><td>0.47</td><td style="width:40%"><div class="bar" style="width:94%"></div></td></tr>
+ <tr class="me"><td>My model (WavLM + classifier) ⭐ in the app</td><td>0.35</td><td><div class="bar" style="width:70%"></div></td></tr>
+ <tr><td>Best classmate run</td><td>0.34</td><td><div class="bar" style="width:67%"></div></td></tr>
+ <tr><td>Random guess</td><td>0.25</td><td><div class="bar" style="width:49%;opacity:.5"></div></td></tr>
+ <tr><td>Always "Non-Sarcastic"</td><td>0.15</td><td><div class="bar" style="width:30%;opacity:.5"></div></td></tr>
+</table>
+<p><b>Why I chose mine over Gemini:</b> Gemini costs money and sends people's voices to Google. Mine is free, private and fast.</p></div></div>
+
+<div class="modal" id="m6" onclick="cl(event)"><div class="box"><button class="x" onclick="hide()">×</button>
+<h2>What it can't do well</h2>
+<ul><li><b>Hears tone, not words:</b> an energetic put-down sounds "playful" to it</li>
+<li><b>Weaker on Arabic:</b> the speech model learned mostly from English</li>
+<li><b>Almost never gets Distancing:</b> only 7 of those clips</li>
+<li><b>Labels are noisy:</b> people disagree too</li></ul>
+<p>A research demo, <b>not</b> a tool to judge real people.</p></div></div>
+
+<div class="modal" id="faq" onclick="cl(event)"><div class="box"><button class="x" onclick="hide()">×</button>
+<h2>FAQ</h2>
+<p><b>Why not train the big speech model too?</b><br>Too few clips (166 for training). It would just memorize them. Keeping it frozen and training a small model on top works better with little data.</p>
+<p><b>Why is Gemini better?</b><br>It understands the words, not just the tone. Sarcasm often needs the meaning.</p>
+<p><b>How fast is it?</b><br>About 0.1 seconds per clip, on a normal laptop CPU.</p>
+<p><b>Can other programs use it?</b><br>Yes. Gradio gives a free API, with a Python example in my README.</p>
+<p><b>What would you do next?</b><br>More Distancing clips, more people labeling each clip, and use the words and the voice together.</p>
+</div></div>
+
+<script>
+function op(id){document.getElementById(id).classList.add('on')}
+function hide(){document.querySelectorAll('.modal.on').forEach(m=>m.classList.remove('on'))}
+function cl(e){if(e.target.classList.contains('modal'))hide()}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()})
+</script>
+</body></html>
